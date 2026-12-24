@@ -1,0 +1,428 @@
+/* Aula 10 — Tecnologias Web: caixas e posicionamento */
+
+:root {
+  font-size: 100%;
+  color-scheme: light;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #202938;
+  background: #f3f5f8;
+  line-height: 1.6;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  padding: 1.5rem 0;
+  background: #f3f5f8;
+  color: #202938;
+}
+
+h1, h2, h3, h4 {
+  color: #172554;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+p { margin-block: 0.75rem; }
+
+a {
+  color: #155eef;
+  text-underline-offset: 0.18em;
+}
+a:hover { color: #123ea8; }
+
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid #f59e0b;
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+button, input, select, textarea { font: inherit; }
+img, iframe, svg { max-width: 100%; }
+
+/* Estrutura geral da página */
+.pagina {
+  width: calc(100% - 2rem);
+  max-width: 64rem;
+  margin-inline: auto;
+}
+
+.cabecalho {
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.85rem;
+  background: #fff;
+  box-shadow: 0 3px 12px rgb(15 23 42 / 6%);
+}
+
+.cabecalho h1 {
+  margin-block: 0.35rem 0.75rem;
+  font-size: clamp(1.8rem, 5vw, 2.7rem);
+}
+
+.identificacao {
+  margin-top: 0;
+  color: #475569;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.035em;
+  text-transform: uppercase;
+}
+
+.cabecalho nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+
+.cabecalho nav a {
+  display: inline-block;
+  padding: 0.4rem 0.7rem;
+  border: 1px solid #bfdbfe;
+  border-radius: 999px;
+  background: #eff6ff;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.etapa {
+  margin-block: 1.5rem;
+  padding: 1.25rem;
+  border: 1px solid #dbe2ea;
+  border-radius: 0.85rem;
+  background: #f8fafc;
+}
+
+.etapa > h2:first-child { margin-top: 0; }
+
+.nota {
+  padding: 0.7rem 0.85rem;
+  border-left: 3px solid #60a5fa;
+  background: #eff6ff;
+  color: #334155;
+  font-size: 0.92rem;
+}
+
+.metadados {
+  color: #475569;
+  font-size: 0.9rem;
+}
+
+.rodape {
+  margin-top: 2rem;
+  padding: 1rem 1.25rem;
+  border-top: 1px solid #cbd5e1;
+  color: #475569;
+  font-size: 0.9rem;
+}
+
+/* Etapas 1, 2 e 7: modelo de caixas, cartões e selos */
+.atividade {
+  position: relative;
+  margin: 1.5rem 0;
+  padding: 4rem 1.5rem 1.5rem;
+  border: 2px solid #cbd5e1;
+  border-radius: 0.85rem;
+  min-height: 10rem;
+  background: #fff;
+  box-shadow: 0 3px 12px rgb(15 23 42 / 6%);
+  overflow-wrap: anywhere;
+}
+
+.atividade > :last-child { margin-bottom: 0; }
+
+.selo {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  max-width: calc(100% - 2rem);
+  padding: 0.3rem 0.7rem;
+  border: 1px solid #bfdbfe;
+  border-radius: 999px;
+  background: #eff6ff;
+  color: #1e40af;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.amostra-box {
+  width: 240px;
+  padding: 20px;
+  border: 4px solid #2563eb;
+  margin: 12px;
+  border-radius: 0.45rem;
+  background: #dbeafe;
+}
+
+.caixa-conteudo { box-sizing: content-box; }
+.caixa-borda { box-sizing: border-box; }
+
+.area-teste {
+  max-width: 100%;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 0.75rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.65rem;
+  background: #f8fafc;
+}
+
+.margem-a { margin: 0 0 24px; }
+.margem-b { margin: 40px 0 0; }
+.colapso { display: flow-root; }
+
+/* Etapas 3 e 4: unidades e dimensões percentuais */
+.unidade-em, .unidade-rem {
+  font-size: 20px;
+  border: 1px solid #94a3b8;
+  border-radius: 0.45rem;
+  padding: 1em;
+  background: #eff6ff;
+}
+.unidade-rem {
+  padding: 1rem;
+  background: #ecfdf5;
+}
+
+.medida-pai {
+  width: 240px;
+  max-width: 100%;
+  height: 160px;
+  border-radius: 0.45rem;
+  outline: 2px solid #475569;
+  outline-offset: -2px;
+  background: #e2e8f0;
+}
+
+.medida-filho {
+  width: 50%;
+  height: 50%;
+  padding: 0;
+  border: 0;
+  margin: 0;
+  border-radius: 0.45rem;
+  background: #60a5fa;
+}
+
+/* Etapa 5: conteúdo excedente */
+.avisos {
+  width: 90%;
+  max-width: 28rem;
+  min-height: 6rem;
+  max-height: 9rem;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 0.85rem;
+  border: 1px solid #d97706;
+  border-radius: 0.45rem;
+  background: #fffbeb;
+  color: #78350f;
+  scrollbar-gutter: stable;
+}
+
+/* Etapa 6: fluxo e posicionamento relativo */
+.palco-fluxo {
+  position: relative;
+  min-height: 230px;
+  padding: 0.75rem;
+  border: 1px dashed #64748b;
+  border-radius: 0.45rem;
+  background: #f8fafc;
+}
+
+.fluxo-a, .fluxo-b, .fluxo-c {
+  width: min(100%, 12rem);
+  min-height: 2.75rem;
+  margin: 0.5rem;
+  padding: 0.5rem;
+  border: 1px solid #64748b;
+  border-radius: 0.45rem;
+}
+.fluxo-a { background: #dbeafe; }
+.fluxo-b {
+  position: relative;
+  top: 12px;
+  left: 16px;
+  background: #fef3c7;
+}
+.fluxo-c { background: #dcfce7; }
+
+/* Etapa 8: fixed restrito ao documento embutido */
+.quadro-fixo {
+  max-width: 100%;
+  padding: 0.5rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.65rem;
+  background: #e2e8f0;
+}
+
+.janela-fixa {
+  display: block;
+  width: 100%;
+  height: 18rem;
+  border: 1px solid #94a3b8;
+  border-radius: 0.35rem;
+  background: #fff;
+}
+
+.documento-fixo {
+  min-height: 100vh;
+  padding: 0;
+  background: #fff;
+  overflow-wrap: anywhere;
+}
+
+.documento-fixo main {
+  padding: 1rem 8.5rem 5rem 1rem;
+}
+
+.documento-fixo .indicador-fixo {
+  position: fixed;
+  right: 12px;
+  bottom: 12px;
+  z-index: 10;
+  max-width: min(8rem, calc(100% - 24px));
+  padding: 0.55rem 0.7rem;
+  border: 1px solid #1d4ed8;
+  border-radius: 0.6rem;
+  background: #1e40af;
+  color: #fff;
+  font-size: 0.85rem;
+  line-height: 1.3;
+  box-shadow: 0 4px 14px rgb(15 23 42 / 22%);
+}
+
+/* Etapa 9: rolagem interna e título aderente */
+.programacao-rolavel {
+  max-height: 14rem;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid #94a3b8;
+  border-radius: 0.65rem;
+  background: #fff;
+  scrollbar-gutter: stable;
+}
+
+.titulo-sticky {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 0.7rem 1rem;
+  margin: 0;
+  border-bottom: 1px solid #93c5fd;
+  background: #dbeafe;
+  color: #172554;
+}
+
+/* Etapa 10: float, clear e contenção */
+.mapa-evento {
+  float: left;
+  width: 112px;
+  height: 140px;
+  margin: 0 1rem 0.5rem 0;
+  border: 1px solid #64748b;
+  border-radius: 0.5rem;
+  background: #dbeafe;
+  overflow: hidden;
+}
+
+.mapa-evento svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.noticia {
+  display: flow-root;
+  padding: 1rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.65rem;
+  background: #fff;
+}
+
+.encerramento-noticia { clear: both; }
+
+/* Etapa 11: contextos de empilhamento */
+.pilha {
+  position: relative;
+  isolation: isolate;
+  min-height: 15rem;
+  padding: 0.5rem;
+  border: 1px dashed #64748b;
+  border-radius: 0.45rem;
+  background: #f8fafc;
+}
+
+.grupo-a {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  width: 60%;
+  height: 9rem;
+  z-index: 1;
+  padding: 0.75rem;
+  border: 2px solid #2563eb;
+  border-radius: 0.45rem;
+  background: rgb(191 219 254 / 95%);
+}
+
+.filho-a {
+  position: absolute;
+  top: 3rem;
+  left: 40%;
+  width: 80%;
+  height: 7rem;
+  z-index: 99;
+  padding: 0.75rem;
+  border: 2px solid #7c3aed;
+  border-radius: 0.45rem;
+  background: rgb(221 214 254 / 96%);
+}
+
+.grupo-b {
+  position: absolute;
+  top: 5rem;
+  right: 0.5rem;
+  width: 52%;
+  height: 8rem;
+  z-index: 2;
+  padding: 0.75rem;
+  border: 2px solid #15803d;
+  border-radius: 0.45rem;
+  background: rgb(187 247 208 / 96%);
+}
+
+.area-teste, .avisos, .programacao-rolavel {
+  max-width: 100%;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 40rem) {
+  body { padding-block: 0.75rem; }
+  .pagina { width: calc(100% - 1rem); }
+  .cabecalho { padding: 1rem; }
+  .etapa { padding: 1rem; }
+  .atividade {
+    padding: 4rem 1rem 1rem;
+    margin-block: 1rem;
+  }
+  .selo {
+    top: 0.75rem;
+    right: 0.75rem;
+    max-width: calc(100% - 1.5rem);
+  }
+  .palco-fluxo { overflow: auto; }
+  .documento-fixo main { padding-right: 7.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
